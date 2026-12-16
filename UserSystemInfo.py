@@ -20,7 +20,7 @@ def ExtractInfo():
 
     systeminfo = subprocess.run(f"{llmfit} --json system", shell= True, capture_output=True, text = True)
     if (systeminfo.returncode !=0):
-        print("System information extraction failed!")
+        print("System information extraction failed! -w-")
         print("Retrying..")
         ExtractInfo()
 
@@ -31,4 +31,4 @@ def ExtractInfo():
 
     shutil.rmtree("OptimalLLMVE") #deleting the venv folder since yk, its kinda useless now
     subprocess.run("cls", shell=True)
-    print("System information successfully extracted ^^")
+    print("Finished extracting system specifications ^^")

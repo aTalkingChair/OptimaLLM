@@ -1,26 +1,21 @@
-import os
 import subprocess
-import shutil
-from SystemInfo import ExtractInfo
-from UserPreference import ModelCalc
-from ModelFilter import FilteredModels
-from FinalInstall import LLMInstall
-from FinalInstall import llamaInstall
-subprocess.run("pip install tabulate", shell=True)
-subprocess.run("pip install -U huggingface_hub")
-from huggingface_hub import HfApi, list_models
+subprocess.run("pip install tabulate", shell=True) 
+subprocess.run("pip install -U huggingface_hub", shell=True)
+subprocess.run("pip install rich", shell=True)
+from UserSystemInfo import ExtractInfo
+from ModelFilter import CountCheck
+from FinalInstall import LLMInstall, llamaInstall
+from rich.prompt import Confirm
+
 
 def main():
-    userready = str(input("Would you like to start using your OptimaLLM now? [Yes/No]\n"))
-    userready.strip()
-    userready.lower()
-    if(userready=="true" or userready=="yes" or userready=="y" or userready=="yeah" or userready=="start" or userready=="y"):
+    if Confirm.ask("Would you like to start using your '[bold][purple4]OptimaLLM[/purple4][bold]' now?", default=True):
         ExtractInfo()
-        FilteredModels() #calls modelcalc which calls survey
+        CountCheck() #calls filtermodels which calls modelcalc which calls survey
         llamaInstall()
         LLMInstall()
     else:
-        print("No worries, please take your time.")
+        print("No worries, please take your time.") 
         return 0
 
 main()
